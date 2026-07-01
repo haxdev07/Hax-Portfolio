@@ -1,0 +1,346 @@
+/* ============================================================
+   HAX NEOMORPHISM — Site-wide replacement theme
+   Soft UI, no glass, no blur, black HAX coin
+   ============================================================ */
+
+:root {
+  --bg: #eef1f5;
+  --surface: #eef1f5;
+  --surface-low: #e7ebf0;
+  --surface-container: #eef1f5;
+  --surface-high: #f7f9fc;
+  --surface-highest: #ffffff;
+  --surface-bright: #ffffff;
+  --space-black: #eef1f5;
+
+  --on-surface: #151922;
+  --on-surface-variant: #596170;
+  --slate-text: #717988;
+  --nebula-gray: #687180;
+
+  --primary: #11151d;
+  --primary-container: #2b313d;
+  --inverse-primary: #11151d;
+  --on-primary: #ffffff;
+
+  --secondary: #626b78;
+  --secondary-container: #dce1e8;
+  --on-secondary: #11151d;
+
+  --tertiary: #404754;
+  --tertiary-container: #e2e6ec;
+  --on-tertiary: #11151d;
+
+  --outline: #cbd2dd;
+  --outline-variant: #dde2ea;
+  --white: #11151d;
+
+  --neo-bg: #eef1f5;
+  --neo-card: #eef1f5;
+  --neo-card-hi: #f8fafc;
+  --neo-dark: rgba(156, 166, 181, 0.58);
+  --neo-light: rgba(255, 255, 255, 0.96);
+  --neo-shadow: 18px 18px 36px var(--neo-dark), -18px -18px 36px var(--neo-light);
+  --neo-shadow-sm: 9px 9px 18px rgba(156,166,181,.48), -9px -9px 18px rgba(255,255,255,.95);
+  --neo-shadow-lg: 26px 26px 58px rgba(150,160,176,.56), -26px -26px 58px rgba(255,255,255,.98);
+  --neo-inset: inset 9px 9px 18px rgba(156,166,181,.48), inset -9px -9px 18px rgba(255,255,255,.95);
+  --neo-inset-sm: inset 5px 5px 12px rgba(156,166,181,.42), inset -5px -5px 12px rgba(255,255,255,.9);
+
+  --glass-bg: #eef1f5;
+  --glass-bg-strong: #f7f9fc;
+  --glass-border: transparent;
+  --glass-border-hi: transparent;
+  --glass-blur: none;
+  --glass-blur-lg: none;
+  --glass-shadow: var(--neo-shadow);
+  --glass-shadow-hover: var(--neo-shadow-lg);
+  --glow-primary: none;
+  --glow-secondary: none;
+}
+
+html, body {
+  background: var(--neo-bg) !important;
+  color: var(--on-surface) !important;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255,255,255,.92), transparent 26%),
+    radial-gradient(circle at 92% 85%, rgba(209,216,226,.70), transparent 30%),
+    linear-gradient(135deg, #f8fafc 0%, #eef1f5 42%, #e5eaf1 100%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: .36;
+  background-image:
+    repeating-radial-gradient(ellipse at 15% 5%, transparent 0 12px, rgba(170,180,194,.28) 13px 14px, transparent 15px 28px),
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(170,180,194,.16) 19px 20px, transparent 21px 36px);
+}
+
+.glass-bg-fallback {
+  background: transparent !important;
+}
+.glass-bg-fallback::before,
+.glass-bg-fallback::after { display: none !important; }
+
+* {
+  scrollbar-color: #aeb7c5 #eef1f5;
+}
+
+/* Remove glass behavior everywhere */
+.glass-card,
+[class*="glass"],
+.seo-content,
+.quote-container,
+.work-card,
+.svc-card,
+.about-card,
+.exp-card,
+.timeline-item,
+.contact-card,
+.contact-form,
+.certificate-card,
+.stat-card,
+.project-card,
+.info-card,
+.skill-card,
+.card,
+form,
+input,
+textarea,
+select {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* soft neumorphic shells */
+.glass-card,
+.seo-content,
+.quote-container,
+.work-card,
+.svc-card,
+.about-card,
+.exp-card,
+.timeline-item,
+.contact-card,
+.contact-form,
+.certificate-card,
+.stat-card,
+.project-card,
+.info-card,
+.skill-card,
+.card,
+.hero-img-container,
+.status-badge,
+.section-label,
+.mobile-menu,
+.social-sidebar a,
+.footer,
+img.hero-img {
+  background: var(--neo-card) !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: var(--neo-shadow) !important;
+}
+
+.glass-card::before,
+.work-card::before,
+.svc-card::before,
+.about-card::before,
+.exp-card::before,
+.timeline-item::before,
+.certificate-card::before,
+.project-card::before,
+.info-card::before,
+.skill-card::before,
+.seo-content::before,
+.quote-container::before { display: none !important; }
+
+.glass-card:hover,
+.work-card:hover,
+.svc-card:hover,
+.about-card:hover,
+.exp-card:hover,
+.timeline-item:hover,
+.certificate-card:hover,
+.project-card:hover,
+.info-card:hover,
+.skill-card:hover,
+.social-sidebar a:hover {
+  transform: translateY(-4px) !important;
+  background: var(--neo-card-hi) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+}
+
+.navbar,
+.navbar.scrolled {
+  background: rgba(238,241,245,.92) !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 10px 10px 24px rgba(156,166,181,.36), -10px -10px 24px rgba(255,255,255,.88) !important;
+}
+
+.nav-inner { border: 0 !important; }
+.brand a,
+.nav-links a,
+.mobile-menu a,
+.footer-socials a { color: var(--on-surface) !important; }
+.nav-links a.active,
+.nav-links a:hover,
+.mobile-menu a:hover,
+.brand span,
+.nav-links span,
+.mobile-menu span { color: #000 !important; }
+
+.nav-cta,
+.btn,
+button,
+.close-btn,
+.menu-btn,
+input[type="submit"] {
+  background: var(--neo-card) !important;
+  color: var(--on-surface) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+}
+.nav-cta:hover,
+.btn:hover,
+button:hover,
+.close-btn:hover,
+.menu-btn:hover,
+input[type="submit"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+}
+.btn.primary,
+.nav-cta {
+  background: #11151d !important;
+  color: #fff !important;
+  box-shadow: 12px 12px 26px rgba(136,146,162,.55), -12px -12px 26px rgba(255,255,255,.9) !important;
+}
+.btn.secondary,
+.btn.secondary.light {
+  background: var(--neo-bg) !important;
+  color: var(--on-surface) !important;
+}
+
+input,
+textarea,
+select {
+  background: var(--neo-bg) !important;
+  color: var(--on-surface) !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: var(--neo-inset-sm) !important;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: var(--neo-inset), 0 0 0 2px rgba(17,21,29,.08) !important;
+}
+
+.hax-hero {
+  background: transparent !important;
+  overflow: hidden;
+}
+.hax-hero-floor {
+  background: radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.90), transparent 42%), linear-gradient(180deg, transparent, rgba(216,223,233,.55)) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.hax-hero-inner,
+.page-wrapper,
+.section { background: transparent !important; }
+
+#hax-hero-coin,
+#hax-ambient-coin {
+  filter: drop-shadow(18px 22px 28px rgba(138,149,166,.45)) drop-shadow(-10px -10px 24px rgba(255,255,255,.9)) !important;
+}
+#hax-ambient-coin { opacity: .35 !important; }
+
+.hero-img-container {
+  padding: 16px !important;
+  overflow: hidden !important;
+}
+.hero-img {
+  border-radius: 24px !important;
+  box-shadow: var(--neo-inset-sm) !important;
+}
+.status-badge,
+.section-label {
+  padding: 12px 18px !important;
+}
+.dots-pattern { opacity: .25 !important; }
+
+.quote-box,
+.quote-author,
+p,
+li,
+span,
+small { color: var(--on-surface-variant); }
+h1, h2, h3, h4, h5,
+.light-heading,
+.section-header h2,
+.section-title h2 { color: var(--on-surface) !important; }
+.light-heading span,
+.secondary-span,
+.gradient-text {
+  background: none !important;
+  -webkit-text-fill-color: #000 !important;
+  color: #000 !important;
+  animation: none !important;
+}
+
+.footer {
+  margin: 64px auto 0 !important;
+  border-top: 0 !important;
+}
+.footer-copy { border-top: 1px solid var(--outline-variant) !important; }
+
+::-webkit-scrollbar-track { background: var(--neo-bg) !important; }
+::-webkit-scrollbar-thumb { background: #aeb7c5 !important; border-radius: 999px; }
+::selection { background: #11151d; color: #fff; }
+
+.page-transition-overlay {
+  background: #eef1f5 !important;
+}
+
+@media (max-width: 768px) {
+  .glass-card,
+  .seo-content,
+  .quote-container,
+  .work-card,
+  .svc-card,
+  .about-card,
+  .exp-card,
+  .timeline-item,
+  .contact-card,
+  .contact-form,
+  .certificate-card,
+  .stat-card,
+  .project-card,
+  .info-card,
+  .skill-card,
+  .card,
+  .hero-img-container,
+  .status-badge,
+  .section-label,
+  .mobile-menu,
+  .footer {
+    border-radius: 22px !important;
+    box-shadow: 12px 12px 24px rgba(156,166,181,.48), -12px -12px 24px rgba(255,255,255,.92) !important;
+  }
+}

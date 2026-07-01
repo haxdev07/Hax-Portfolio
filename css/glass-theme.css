@@ -1,0 +1,66 @@
+/* ============================================================
+   GLASSMORPHIC AMBIENT BACKGROUND
+   Replaces the old space-background.css solar system theme.
+   Provides the Three.js canvas host and a pure-CSS fallback
+   gradient (used when WebGL/Three.js fails, on very small
+   screens, low-memory devices, or when prefers-reduced-motion is active).
+   ============================================================ */
+
+/* ============================================================
+   HAX LIGHT AMBIENT BACKGROUND — inner pages
+   Consistent with the homepage's light product-floor hero:
+   soft gradient, glow pooling, faint tile grid, and a small
+   ambient HAX coin anchored in the corner.
+   ============================================================ */
+
+#hax-ambient-coin {
+  position: fixed;
+  right: -6%;
+  bottom: -8%;
+  width: min(34vw, 420px);
+  height: min(34vw, 420px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.glass-bg-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 12% 15%, rgba(208,188,255,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 90% 85%, rgba(118,213,225,0.14), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 50% 100%, rgba(240,176,255,0.12), transparent 60%),
+    linear-gradient(135deg, #f4f5f7 0%, #e9ebef 50%, #e3e5ea 100%);
+  background-attachment: fixed;
+}
+.glass-bg-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20,20,30,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,20,30,0.025) 1px, transparent 1px);
+  background-size: 90px 90px;
+}
+.glass-bg-fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, transparent 1px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.5) 0px, transparent 1px, transparent 2px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+@media (max-width: 768px) {
+  #hax-ambient-coin { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hax-ambient-coin { display: none; }
+}

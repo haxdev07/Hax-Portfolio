@@ -1,0 +1,19 @@
+# HAX Portfolio - SEO Optimized
+User-agent: *
+Allow: /
+Allow: /about.html
+Allow: /work.html
+Allow: /skills.html
+Allow: /experience.html
+Allow: /contact.html
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+Disallow: /backend/
+Disallow: /backup-html/
+
+Sitemap: https://haxportfolio.netlify.app/sitemap.xml
+
+# Crawl delay for polite crawling
+Crawl-Delay: 10
